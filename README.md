@@ -304,12 +304,14 @@ The only question is: **who owns the catalog?**
 
 | | CLD | Horizon IRC |
 |---|---|---|
-| **Catalog owner** | You (Glue, Unity, Polaris) | Snowflake (Horizon) |
+| **Catalog owner** | You (Glue, Unity, others) | Snowflake (Horizon) |
 | **Snowflake's role** | Reader + writer to your catalog | Catalog provider via REST API |
-| **External engine's role** | Primary writer to their catalog | Reader + writer to Snowflake tables |
-| **Governance** | Horizon (masking, tags, RAP) | Horizon (same governance) |
+| **External engine's role** | Reader + writer to their catalog (Snowflake writes back too) | Reader + writer to Snowflake tables |
+| **Governance** | Masking, tags, RAP, lineage, data quality, sensitive data classification | Masking, tags, RAP, lineage, data quality, sensitive data classification, vending temporary + scoped storage credentials |
 | **Status** | GA | Reads: GA / Writes: Public Preview |
 | **Best for** | Existing lakehouse + add Snowflake | Snowflake-first + add Spark/Trino |
+| **Table maintenance** | Your catalog or self-orchestrated | Snowflake |
+| **HA/DR** | Self-built | Snowflake out-of-the-box |
 
 Both paths share the same Horizon governance layer. Together, they deliver complete bidirectional interoperability — no other platform does both.
 
@@ -459,6 +461,7 @@ SELECT * FROM customer_orders_v3_changes;
 - [Iceberg V3 Specification Support in Snowflake](https://docs.snowflake.com/en/user-guide/tables-iceberg-v3-specification-support) — Official V3 docs
 - [Stop Moving Data: Automate Your Open Lakehouse with Cortex Code CLI](https://www.snowflake.com/en/engineering-blog/catalog-linked-databases-cortex-code-cli-iceberg/) — Jeemin Sim on CLD + Cortex Code
 - [Full Bidirectional Interoperability for Iceberg Tables in Horizon Catalog](https://www.snowflake.com/en/engineering-blog/bidirectional-interoperability-iceberg-snowflake-horizon-catalog/) — Ashwin Kamath on Horizon IRC writes (PuPr)
+- [Integrating Snowflake and Databricks with Iceberg v3](https://medium.com/@scottteal/integrating-snowflake-and-databricks-with-iceberg-v3-f162be001d0b) — Scott Teal on Horizon IRC + Spark CDC patterns
 
 ---
 
