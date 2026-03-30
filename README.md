@@ -1,6 +1,6 @@
 # The Battle for Compute: Iceberg V3 & Snowflake Interoperability
 
-> Code companion for the [Medium article](https://medium.com/@your-handle/article-slug).  
+> Code companion for the [Medium article](https://medium.com/snowflake/the-battle-for-compute-unlocked-by-iceberg-v3-and-snowflake-interoperability-603c59773c6b).  
 > Tested: **March 25, 2026** | Snowflake V3 Support: **Public Preview**  
 > EMR: **7.12** (Spark 3.5.6)
 
